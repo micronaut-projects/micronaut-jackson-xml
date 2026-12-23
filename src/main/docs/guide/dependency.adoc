@@ -2,4 +2,9 @@ To use Micronaut Jackson XML add the following dependency:
 
 dependency:micronaut-jackson-xml[groupId="io.micronaut.xml"]
 
+[.lang-scala]
+--
+NOTE: In Scala, also add `tools.jackson.module:jackson-module-scala_3` to the runtime classpath. Without it, Jackson writes a case class without its properties, because case classes have no `getX` methods.
+--
+
 See the https://github.com/FasterXML/jackson-dataformat-xml[Jackson XML] documentation for more information.
