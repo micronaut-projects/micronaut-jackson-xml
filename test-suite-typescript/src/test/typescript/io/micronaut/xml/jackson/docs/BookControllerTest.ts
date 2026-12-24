@@ -19,7 +19,7 @@ export class BookControllerTest {
         const saved = await this.client.save(new Book("Huckleberry Finn"));
 
         Assertions.assertEquals("Huckleberry Finn", saved.getName());
-        Assertions.assertFalse(saved.getIsbn() === "");
+        Assertions.assertTrue(saved.getIsbn().length > 0);
     }
 
     @Test
