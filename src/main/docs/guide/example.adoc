@@ -9,7 +9,7 @@ To send an XML document such as:
 
 You could define a POJO such as the following:
 
-snippet::io.micronaut.xml.jackson.docs.Book[]
+snippet::io.micronaut.xml.jackson.docs.Book[languages="java,kotlin,groovy,python"]
 
 To return an XML document such as:
 
@@ -23,7 +23,25 @@ To return an XML document such as:
 
 You could define a POJO such as the following:
 
-snippet::io.micronaut.xml.jackson.docs.BookSaved[]
+snippet::io.micronaut.xml.jackson.docs.BookSaved[languages="java,kotlin,groovy,python"]
+
+[.lang-typescript]
+NOTE: Jackson reads the `@JacksonXmlRootElement` and `@JacksonXmlProperty` annotations reflectively from the Java class of the model, and the Java class of a class written in TypeScript has no annotations. Write the model in Java, Kotlin or Groovy. The controller and the client that use it can be written in TypeScript, as in the examples below, which import the Java `Book` and `BookSaved`.
+
+[.lang-python]
+[NOTE]
+====
+Jackson reads the `@JacksonXmlRootElement` and `@JacksonXmlProperty` annotations reflectively from the Java class of the model. The Python compiler keeps them on the generated class only if you ask for it: annotate the model with `@AllowsReflection` from `micronaut.core.annotation`, or name its package in a compiler option. With the Micronaut Gradle build plugins:
+
+[source,groovy]
+----
+micronautBuild {
+    python {
+        compilerArgs.add("-Amicronaut.introspection.allowReflection=com.example.model.*")
+    }
+}
+----
+====
 
 To receive and send XML from a Micronaut Controller, you can specify the `Accept` HTTP header and the response `Content-Type` with the
 https://docs.micronaut.io/latest/api/io/micronaut/http/annotation/Produces.html[`@Produces`] and https://docs.micronaut.io/latest/api/io/micronaut/http/annotation/Consumes.html[`@Consumes`] annotations.
